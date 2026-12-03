@@ -2,6 +2,9 @@
 import cors from 'cors';
 import express, { type Express } from 'express';
 
+import { errorMiddleware } from './middlewares/error.middleware.js';
+import { postsRouter } from './modules/posts/posts.routes.js';
+
 export const createApp = (): Express => {
   const app = express();
 
@@ -14,6 +17,9 @@ export const createApp = (): Express => {
       message: 'TCIT Posts API is running',
     });
   });
+
+  app.use('/api/posts', postsRouter);
+  app.use(errorMiddleware);
 
   return app;
 };
