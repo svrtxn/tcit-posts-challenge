@@ -1,29 +1,61 @@
-
-import 'dotenv/config';
-
 import { createApp } from './app.js';
-
-const PORT = Number(process.env.PORT ?? 3000);
+import {
+  checkDatabaseConnection,
+  closeDatabaseConnection,
+} from './config/database.js';
+import { env } from './config/env.js';
 
 const app = createApp();
 
-const server = app.listen(PORT, () => {
-  console.info(`TCIT Posts API running on port ${PORT}`);
-});
+const startServer = async (): Promise<void> => {
+  try {
+    await checkDatabaseConnection();
 
-const shutdown = (signal: string): void => {
-  console.info(`${signal} received. Closing HTTP server...`);
+    console.info('PostgreSQL connection established successfully.');
 
-  server.close((error) => {
-    if (error) {
-      console.error('Error while closing HTTP server:', error);
-      process.exitCode = 1;
-      return;
-    }
+    const server = app.listen(env.PORT, () => {
+      console.info(`TCIT Posts API running on port ${env.PORT}`);
+    });
 
-    console.info('HTTP server closed successfully.');
-  });
+    let isShuttingDown = false;
+
+    const shutdown = (signal: string): void => {
+      if (isShuttingDown) {
+        return;
+      }
+
+      isShuttingDown = true;
+
+      console.info(`${signal} received. Closing server...`);
+
+      server.close((error) => {
+        void (async () => {
+          try {
+            if (error) {
+              console.error('Error closing HTTP server:', error);
+              process.exitCode = 1;
+            }
+
+            await closeDatabaseConnection();
+
+            console.info('PostgreSQL connection pool closed.');
+          } catch (shutdownError) {
+            console.error('Error during shutdown:', shutdownError);
+            process.exitCode = 1;
+          }
+        })();
+      });
+    };
+
+    process.once('SIGINT', () => shutdown('SIGINT'));
+    process.once('SIGTERM', () => shutdown('SIGTERM'));
+  } catch (error) {
+    console.error('Failed to start TCIT Posts API:', error);
+
+    await closeDatabaseConnection();
+
+    process.exitCode = 1;
+  }
 };
 
-process.once('SIGINT', () => shutdown('SIGINT'));
-process.once('SIGTERM', () => shutdown('SIGTERM'));
+void startServer();
