@@ -4,3 +4,8 @@ export interface Post {
   description: string;
   createdAt: string;
 }
+
+export interface CreatePostInput {
+  name: string;
+  description: string;
+}
