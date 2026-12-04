@@ -11,3 +11,7 @@ export const createPostSchema = z.object({
     .trim()
     .min(1, 'La descripción es obligatoria'),
 });
+
+export const deletePostParamsSchema = z.object({
+  id: z.uuid('El ID del post no es válido'),
+});

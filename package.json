@@ -25,7 +25,7 @@
     "dev": "tsx watch src/server.ts",
     "build": "tsc",
     "start": "node dist/server.js",
-    "test": "vitest run",
+    "test": "npm run build --prefix server && vitest run",
     "test:watch": "vitest"
   }
 }

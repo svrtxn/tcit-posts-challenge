@@ -31,5 +31,8 @@ Abre `http://localhost:5173`. La API corre en `http://localhost:3000`.
 
 - `GET /api/posts`: lista los posts.
 - `POST /api/posts`: crea un post con `name` y `description`.
+- `DELETE /api/posts/:id`: elimina el post y devuelve el post eliminado.
+
+La especificación OpenAPI está en [docs/openapi.yaml](docs/openapi.yaml).
 
 El frontend usa `http://localhost:3000/api` por defecto. Para cambiarlo, configura `VITE_API_URL` en `client/.env`.

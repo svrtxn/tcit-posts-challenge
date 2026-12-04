@@ -39,3 +39,16 @@ export const createPost = async (
 
   return mapPostFromDatabase(createdPost);
 };
+
+export const deletePost = async (id: string): Promise<Post | null> => {
+  const result = await pool.query<PostDatabaseRow>(
+    `DELETE FROM posts
+    WHERE id = $1
+    RETURNING id, name, description, created_at`,
+    [id],
+  );
+
+  const [deletedPost] = result.rows;
+
+  return deletedPost ? mapPostFromDatabase(deletedPost) : null;
+};

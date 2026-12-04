@@ -1,0 +1,162 @@
+openapi: 3.0.3
+info:
+  title: TCIT Posts API
+  description: API para crear, listar y eliminar posts.
+  version: 1.0.0
+  x-logo:
+    url: ../client/public/logo-tcit-cloud-solutions.png
+    altText: TCIT Cloud Solutions
+servers:
+  - url: http://localhost:3000
+    description: Servidor local
+paths:
+  /api/health:
+    get:
+      summary: Comprueba el estado de la API
+      operationId: getHealth
+      responses:
+        '200':
+          description: La API está disponible
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Health'
+  /api/posts:
+    get:
+      summary: Lista todos los posts
+      operationId: listPosts
+      responses:
+        '200':
+          description: Lista de posts
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Post'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+    post:
+      summary: Crea un post
+      operationId: createPost
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreatePost'
+      responses:
+        '201':
+          description: Post creado
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Post'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+  /api/posts/{id}:
+    delete:
+      summary: Elimina un post
+      operationId: deletePost
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: UUID del post
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: Post eliminado
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Post'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '404':
+          description: No existe un post con ese ID
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Message'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+components:
+  schemas:
+    Post:
+      type: object
+      required:
+        - id
+        - name
+        - description
+        - createdAt
+      properties:
+        id:
+          type: string
+          format: uuid
+        name:
+          type: string
+          maxLength: 100
+        description:
+          type: string
+        createdAt:
+          type: string
+          format: date-time
+    CreatePost:
+      type: object
+      required:
+        - name
+        - description
+      properties:
+        name:
+          type: string
+          minLength: 1
+          maxLength: 100
+        description:
+          type: string
+          minLength: 1
+    Health:
+      type: object
+      required:
+        - status
+        - message
+      properties:
+        status:
+          type: string
+          example: ok
+        message:
+          type: string
+          example: TCIT Posts API is running
+    Message:
+      type: object
+      required:
+        - message
+      properties:
+        message:
+          type: string
+    Error:
+      allOf:
+        - $ref: '#/components/schemas/Message'
+        - type: object
+          properties:
+            errors:
+              type: array
+              items:
+                type: string
+  responses:
+    BadRequest:
+      description: Datos enviados no válidos
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+    InternalServerError:
+      description: Error interno del servidor
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Message'

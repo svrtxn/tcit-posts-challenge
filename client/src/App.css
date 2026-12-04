@@ -20,7 +20,7 @@
 
   display: flex;
   width: min(100%, 920px);
-  align-items: flex-start;
+  align-items: center;
   justify-content: space-between;
   gap: 1.5rem;
 }
@@ -41,8 +41,9 @@
 
 .company-logo {
   display: block;
-  width: min(400px, 100%);
-  height: auto;
+  width: auto;
+  height: var(--heading-size);
+  object-fit: contain;
 }
 
 .posts-filter {
