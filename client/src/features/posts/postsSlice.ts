@@ -39,8 +39,10 @@ export const fetchPosts = createAsyncThunk<
   'posts/fetchPosts',
   async () => getPosts(),
   {
-    condition: (_argument, { getState }) =>
-      getState().posts.status === 'idle',
+    condition: (_argument, { getState }) => {
+      const { status } = getState().posts;
+      return status === 'idle' || status === 'failed';
+    },
   },
 );
 
