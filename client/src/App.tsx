@@ -55,23 +55,14 @@ function App() {
   return (
     <div className="app-layout">
       <main className="app">
-        <h1 id="posts-heading">
-          <svg
-            aria-hidden="true"
-            className="heading-icon"
-            fill="none"
-            focusable="false"
-            stroke="currentColor"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            strokeWidth="1.8"
-            viewBox="0 0 24 24"
-          >
-            <path d="M7 3.75h7l4.25 4.25v12A1.5 1.5 0 0 1 16.75 21h-9.5a1.5 1.5 0 0 1-1.5-1.5v-14A1.75 1.75 0 0 1 7.5 3.75Z" />
-            <path d="M14 4v4h4M9 13h6M9 17h6" />
-          </svg>
-          POSTS
-        </h1>
+        <header className="app-header">
+          <img
+            alt="Logo de TCIT Cloud Solutions"
+            className="company-logo"
+            src="/logo-tcit-cloud-solutions.png"
+          />
+          <h1 id="posts-heading">TCITI POSTS</h1>
+        </header>
 
         <div className="posts-filter">
           <label className="visually-hidden" htmlFor="post-name-filter">
