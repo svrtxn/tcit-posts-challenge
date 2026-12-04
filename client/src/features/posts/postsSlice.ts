@@ -6,6 +6,7 @@ import {
 
 import {
   createPost as createPostRequest,
+  deletePost as deletePostRequest,
   getPosts,
 } from './postsApi';
 import type { CreatePostInput, Post } from './posts.types';
@@ -16,6 +17,8 @@ interface PostsState {
   error: string | null;
   createStatus: 'idle' | 'loading' | 'succeeded' | 'failed';
   createError: string | null;
+  deletingIds: string[];
+  deleteError: string | null;
 }
 
 const initialState: PostsState = {
@@ -24,6 +27,8 @@ const initialState: PostsState = {
   error: null,
   createStatus: 'idle',
   createError: null,
+  deletingIds: [],
+  deleteError: null,
 };
 
 export const fetchPosts = createAsyncThunk<
@@ -46,6 +51,11 @@ export const submitPost = createAsyncThunk<
 >(
   'posts/submitPost',
   async (input) => createPostRequest(input),
+);
+
+export const removePost = createAsyncThunk<Post, string>(
+  'posts/removePost',
+  async (id) => deletePostRequest(id),
 );
 
 const postsSlice = createSlice({
@@ -85,6 +95,27 @@ const postsSlice = createSlice({
         state.createStatus = 'failed';
         state.createError =
           action.error.message ?? 'No se pudo crear el post';
+      })
+      .addCase(removePost.pending, (state, action) => {
+        if (!state.deletingIds.includes(action.meta.arg)) {
+          state.deletingIds.push(action.meta.arg);
+        }
+        state.deleteError = null;
+      })
+      .addCase(removePost.fulfilled, (state, action) => {
+        state.items = state.items.filter(
+          (post) => post.id !== action.payload.id,
+        );
+        state.deletingIds = state.deletingIds.filter(
+          (id) => id !== action.payload.id,
+        );
+      })
+      .addCase(removePost.rejected, (state, action) => {
+        state.deletingIds = state.deletingIds.filter(
+          (id) => id !== action.meta.arg,
+        );
+        state.deleteError =
+          action.error.message ?? 'No se pudo eliminar el post';
       });
   },
 });

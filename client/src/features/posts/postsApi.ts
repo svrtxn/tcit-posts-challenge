@@ -52,3 +52,18 @@ export const createPost = async (
 
   return response.json();
 };
+
+export const deletePost = async (id: string): Promise<Post> => {
+  const response = await fetch(`${POSTS_URL}/${encodeURIComponent(id)}`, {
+    method: 'DELETE',
+    headers: {
+      Accept: 'application/json',
+    },
+  });
+
+  if (!response.ok) {
+    throw new Error(await getErrorMessage(response));
+  }
+
+  return response.json();
+};
