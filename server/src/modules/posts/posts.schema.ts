@@ -11,3 +11,5 @@ export const createPostSchema = z.object({
     .trim()
     .min(1, 'La descripción es obligatoria'),
 });
+
+export const postIdSchema = z.string().uuid();
