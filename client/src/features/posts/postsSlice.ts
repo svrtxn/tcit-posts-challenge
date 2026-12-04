@@ -4,19 +4,26 @@ import {
   type PayloadAction,
 } from '@reduxjs/toolkit';
 
-import { getPosts } from './postsApi';
-import type { Post } from './posts.types';
+import {
+  createPost as createPostRequest,
+  getPosts,
+} from './postsApi';
+import type { CreatePostInput, Post } from './posts.types';
 
 interface PostsState {
   items: Post[];
   status: 'idle' | 'loading' | 'succeeded' | 'failed';
   error: string | null;
+  createStatus: 'idle' | 'loading' | 'succeeded' | 'failed';
+  createError: string | null;
 }
 
 const initialState: PostsState = {
   items: [],
   status: 'idle',
   error: null,
+  createStatus: 'idle',
+  createError: null,
 };
 
 export const fetchPosts = createAsyncThunk<
@@ -30,6 +37,15 @@ export const fetchPosts = createAsyncThunk<
     condition: (_argument, { getState }) =>
       getState().posts.status === 'idle',
   },
+);
+
+export const submitPost = createAsyncThunk<
+  Post,
+  CreatePostInput,
+  { state: { posts: PostsState } }
+>(
+  'posts/submitPost',
+  async (input) => createPostRequest(input),
 );
 
 const postsSlice = createSlice({
@@ -56,6 +72,19 @@ const postsSlice = createSlice({
         state.status = 'failed';
         state.error =
           action.error.message ?? 'No se pudieron cargar los posts';
+      })
+      .addCase(submitPost.pending, (state) => {
+        state.createStatus = 'loading';
+        state.createError = null;
+      })
+      .addCase(submitPost.fulfilled, (state, action) => {
+        state.items.unshift(action.payload);
+        state.createStatus = 'succeeded';
+      })
+      .addCase(submitPost.rejected, (state, action) => {
+        state.createStatus = 'failed';
+        state.createError =
+          action.error.message ?? 'No se pudo crear el post';
       });
   },
 });
