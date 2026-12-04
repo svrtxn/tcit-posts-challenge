@@ -1,0 +1,421 @@
+.app-layout {
+  display: flex;
+  min-height: 100vh;
+  flex-direction: column;
+}
+
+.app {
+  display: flex;
+  width: min(100%, 1024px);
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  margin: 0 auto;
+  padding: 2rem 1.5rem 2.5rem;
+}
+
+.app-header {
+  --heading-size: clamp(1.75rem, 4vw, 2.25rem);
+
+  display: flex;
+  width: min(100%, 920px);
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+
+.header-copy {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.app h1 {
+  margin: 0;
+  color: var(--text-primary);
+  font-size: var(--heading-size);
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  line-height: 1;
+}
+
+.company-logo {
+  display: block;
+  width: auto;
+  height: var(--heading-size);
+  object-fit: contain;
+}
+
+.posts-filter {
+  display: grid;
+  width: min(100%, 920px);
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.65rem;
+}
+
+.filter-field {
+  position: relative;
+  min-width: 0;
+}
+
+.posts-filter-icon {
+  position: absolute;
+  top: 50%;
+  left: 0.9rem;
+  width: 1.125rem;
+  height: 1.125rem;
+  transform: translateY(-50%);
+  color: var(--brand-turquoise);
+  pointer-events: none;
+}
+
+.posts-filter input {
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0.625rem 0.75rem 0.625rem 2.5rem;
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+  color: var(--text-primary);
+  background: var(--surface);
+  font: inherit;
+  transition:
+    border-color 150ms ease,
+    box-shadow 150ms ease;
+}
+
+.posts-filter input:focus-visible,
+.post-form input:focus-visible,
+.post-form textarea:focus-visible {
+  border-color: var(--brand-turquoise);
+  outline: none;
+  box-shadow: 0 0 0 3px rgb(90 183 179 / 20%);
+}
+
+.posts-filter button,
+.post-form button {
+  min-height: 2.75rem;
+  padding: 0.625rem 1.25rem;
+  border: 0;
+  border-radius: 0.5rem;
+  color: var(--surface);
+  background: var(--button-primary);
+  cursor: pointer;
+  font: inherit;
+  font-weight: 600;
+  transition:
+    background-color 150ms ease,
+    transform 150ms ease;
+}
+
+.posts-filter button:hover,
+.post-form button:hover:not(:disabled) {
+  background: var(--button-hover);
+}
+
+.posts-filter button:active,
+.post-form button:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.posts-table-wrapper {
+  width: min(100%, 920px);
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: 0.625rem;
+  background: var(--surface);
+  box-shadow: 0 4px 14px rgb(69 73 74 / 5%);
+}
+
+.posts-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  color: var(--text-primary);
+  text-align: left;
+}
+
+.posts-table th,
+.posts-table td {
+  padding: 0.9rem 1rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.posts-table th {
+  color: var(--text-primary);
+  background: var(--table-header);
+  font-size: 0.9rem;
+  font-weight: 650;
+}
+
+.posts-table th:first-child {
+  border-top-left-radius: 0.55rem;
+}
+
+.posts-table th:last-child {
+  border-top-right-radius: 0.55rem;
+}
+
+.posts-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.posts-table tbody tr {
+  animation: post-row-in 180ms ease-out;
+}
+
+.post-action-cell {
+  width: 1%;
+  white-space: nowrap;
+}
+
+.delete-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  padding: 0.45rem 0.65rem;
+  border: 1px solid rgb(196 91 88 / 25%);
+  border-radius: 0.4rem;
+  color: var(--danger);
+  background: var(--surface);
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.875rem;
+  transition:
+    color 150ms ease,
+    background-color 150ms ease,
+    border-color 150ms ease;
+}
+
+.delete-button svg {
+  width: 1rem;
+  height: 1rem;
+}
+
+.delete-button:hover:not(:disabled) {
+  border-color: var(--danger);
+  color: var(--surface);
+  background: var(--danger);
+}
+
+.delete-button:disabled,
+.post-form button:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+
+.new-post-badge {
+  display: inline-block;
+  margin-left: 0.5rem;
+  padding: 0.15rem 0.45rem;
+  border-radius: 9999px;
+  color: var(--text-primary);
+  background: var(--brand-turquoise-light);
+  font-size: 0.75rem;
+  font-weight: 600;
+  vertical-align: middle;
+}
+
+.app > p {
+  width: min(100%, 920px);
+  color: var(--text-secondary);
+}
+
+.app > p[role='alert'] {
+  color: var(--danger);
+}
+
+.posts-load-error {
+  display: flex;
+  width: min(100%, 920px);
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.75rem 1rem;
+  border: 1px solid rgb(196 91 88 / 25%);
+  border-radius: 0.5rem;
+  color: var(--danger);
+  background: rgb(196 91 88 / 5%);
+}
+
+.posts-load-error button {
+  flex: 0 0 auto;
+  padding: 0.5rem 0.85rem;
+  border: 0;
+  border-radius: 0.4rem;
+  color: var(--surface);
+  background: var(--button-primary);
+  cursor: pointer;
+  font: inherit;
+}
+
+.posts-load-error button:hover {
+  background: var(--button-hover);
+}
+
+.app > .delete-success-message {
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+  color: var(--button-hover);
+  background: var(--table-header);
+}
+
+.post-form-section {
+  width: min(100%, 920px);
+  padding: 1.15rem 1.25rem 1.25rem;
+  border: 1px solid var(--border);
+  border-radius: 0.625rem;
+  background: var(--surface);
+  box-shadow: 0 4px 14px rgb(69 73 74 / 5%);
+}
+
+.post-form-section h2 {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin: 0 0 0.85rem;
+  color: var(--text-primary);
+  font-size: 1.125rem;
+}
+
+.heading-icon {
+  width: 1.2rem;
+  height: 1.2rem;
+  flex: 0 0 auto;
+  color: var(--brand-aqua);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
+
+.post-form {
+  display: grid;
+  grid-template-columns: minmax(8rem, 0.8fr) minmax(12rem, 1.3fr) auto;
+  align-items: start;
+  gap: 0.75rem;
+  text-align: left;
+}
+
+.post-form-field {
+  min-width: 0;
+}
+
+.post-form input,
+.post-form textarea {
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0.625rem 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+  color: var(--text-primary);
+  background: var(--surface);
+  font: inherit;
+}
+
+.post-form textarea {
+  height: 2.75rem;
+  resize: vertical;
+}
+
+.post-form > p {
+  grid-column: 1 / -1;
+  color: var(--text-secondary);
+}
+
+.post-form > p[role='alert'] {
+  color: var(--danger);
+}
+
+.post-form button {
+  justify-self: start;
+}
+
+.app-footer {
+  padding: 1rem 1.5rem;
+  color: var(--text-secondary);
+  font-size: 0.875rem;
+  text-align: center;
+}
+
+.app-footer p {
+  margin: 0;
+}
+
+.footer-credit {
+  font-size: 0.8rem;
+}
+
+@keyframes post-row-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 600px) {
+  .app {
+    gap: 0.9rem;
+    padding: 1.5rem 1rem 2rem;
+  }
+
+  .app-header {
+    gap: 0.75rem;
+  }
+
+  .posts-filter {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0.45rem;
+  }
+
+  .posts-filter button {
+    padding-right: 0.85rem;
+    padding-left: 0.85rem;
+  }
+
+  .posts-load-error {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .posts-table th,
+  .posts-table td {
+    padding: 0.75rem;
+  }
+
+  .post-form-section {
+    padding: 1rem;
+  }
+
+  .post-form {
+    grid-template-columns: 1fr;
+  }
+
+  .post-form > p {
+    grid-column: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .posts-filter input,
+  .posts-filter button,
+  .post-form button,
+  .delete-button {
+    transition: none;
+  }
+
+  .posts-table tbody tr {
+    animation: none;
+  }
+}

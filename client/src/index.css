@@ -1,0 +1,36 @@
+:root {
+  --brand-turquoise: #5ab7b3;
+  --brand-turquoise-light: #92c9c4;
+  --brand-aqua: #54b8a4;
+  --text-primary: #45494a;
+  --text-secondary: #777f7e;
+  --background: #f5f7f6;
+  --surface: #ffffff;
+  --table-header: #eaf3f1;
+  --button-primary: #54aaa3;
+  --button-hover: #438f89;
+  --border: #dce7e4;
+  --danger: #c45b58;
+
+  font-family: system-ui, 'Segoe UI', Roboto, sans-serif;
+  color: var(--text-primary);
+  background: var(--background);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+}
+
+* {
+  box-sizing: border-box;
+}
