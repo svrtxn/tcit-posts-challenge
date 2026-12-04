@@ -225,6 +225,34 @@
   color: var(--danger);
 }
 
+.posts-load-error {
+  display: flex;
+  width: min(100%, 920px);
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.75rem 1rem;
+  border: 1px solid rgb(196 91 88 / 25%);
+  border-radius: 0.5rem;
+  color: var(--danger);
+  background: rgb(196 91 88 / 5%);
+}
+
+.posts-load-error button {
+  flex: 0 0 auto;
+  padding: 0.5rem 0.85rem;
+  border: 0;
+  border-radius: 0.4rem;
+  color: var(--surface);
+  background: var(--button-primary);
+  cursor: pointer;
+  font: inherit;
+}
+
+.posts-load-error button:hover {
+  background: var(--button-hover);
+}
+
 .app > .delete-success-message {
   padding: 0.75rem 1rem;
   border: 1px solid var(--border);
@@ -354,6 +382,11 @@
   .posts-filter button {
     padding-right: 0.85rem;
     padding-left: 0.85rem;
+  }
+
+  .posts-load-error {
+    align-items: flex-start;
+    flex-direction: column;
   }
 
   .posts-table th,

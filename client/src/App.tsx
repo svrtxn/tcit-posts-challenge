@@ -144,7 +144,15 @@ function App() {
         {status === 'loading' && <p role="status">Cargando posts...</p>}
 
         {status === 'failed' && (
-          <p role="alert">{error ?? 'No se pudieron cargar los posts'}</p>
+          <div className="posts-load-error" role="alert">
+            <span>{error ?? 'No se pudieron cargar los posts'}</span>
+            <button
+              onClick={() => void dispatch(fetchPosts())}
+              type="button"
+            >
+              Reintentar
+            </button>
+          </div>
         )}
 
         {status === 'succeeded' && items.length === 0 && (
