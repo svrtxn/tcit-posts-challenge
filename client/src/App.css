@@ -14,13 +14,57 @@
 }
 
 .app h1 {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
   margin: 0;
   color: #172554;
+}
+
+.heading-icon {
+  width: 1.25rem;
+  height: 1.25rem;
+  flex: 0 0 auto;
 }
 
 .posts-table-wrapper {
   width: min(100%, 900px);
   overflow-x: auto;
+}
+
+.posts-filter {
+  position: relative;
+  width: min(100%, 900px);
+}
+
+.posts-filter-icon {
+  position: absolute;
+  top: 50%;
+  left: 0.8rem;
+  width: 1.125rem;
+  height: 1.125rem;
+  transform: translateY(-50%);
+  color: #64748b;
+  pointer-events: none;
+}
+
+.posts-filter input {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0.625rem 0.75rem 0.625rem 2.5rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 0.375rem;
+  font: inherit;
+  transition:
+    border-color 150ms ease,
+    box-shadow 150ms ease;
+}
+
+.posts-filter input:focus-visible {
+  border-color: #1d4ed8;
+  outline: none;
+  box-shadow: 0 0 0 3px rgb(29 78 216 / 15%);
 }
 
 .posts-table {
@@ -39,6 +83,22 @@
 .posts-table th {
   color: #172554;
   background: #f1f5f9;
+}
+
+.posts-table tbody tr {
+  animation: post-row-in 180ms ease-out;
+}
+
+@keyframes post-row-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .new-post-badge {
@@ -63,6 +123,9 @@
 }
 
 .post-form-section h2 {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
   margin: 0 0 0.75rem;
   color: #172554;
   font-size: 1.125rem;
@@ -119,6 +182,17 @@
   background: #1d4ed8;
   cursor: pointer;
   font: inherit;
+  transition:
+    background-color 150ms ease,
+    transform 150ms ease;
+}
+
+.post-form button:hover:not(:disabled) {
+  background: #1e40af;
+}
+
+.post-form button:active:not(:disabled) {
+  transform: translateY(1px);
 }
 
 .post-form button:disabled {
@@ -129,6 +203,17 @@
 @media (max-width: 600px) {
   .post-form {
     grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .posts-filter input,
+  .post-form button {
+    transition: none;
+  }
+
+  .posts-table tbody tr {
+    animation: none;
   }
 }
 

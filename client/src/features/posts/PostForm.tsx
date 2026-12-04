@@ -40,7 +40,22 @@ export const PostForm = ({ onCreated }: PostFormProps) => {
 
   return (
     <section aria-labelledby="create-post-heading" className="post-form-section">
-      <h2 id="create-post-heading">Crear POST</h2>
+      <h2 id="create-post-heading">
+        <svg
+          aria-hidden="true"
+          className="heading-icon"
+          fill="none"
+          focusable="false"
+          stroke="currentColor"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          strokeWidth="2"
+          viewBox="0 0 24 24"
+        >
+          <path d="M12 5v14M5 12h14" />
+        </svg>
+        Crear POST
+      </h2>
       <form className="post-form" onSubmit={handleSubmit}>
         <div className="post-form-field">
           <label className="visually-hidden" htmlFor="post-name">
