@@ -1,22 +1,41 @@
 .app {
   display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: 1.5rem;
   min-height: 100vh;
-  place-content: center;
-  gap: 0.75rem;
-  padding: 2rem;
-  text-align: center;
-}
-
-.app h1,
-.app p {
-  margin: 0;
+  padding: 3rem 1.5rem;
 }
 
 .app h1 {
+  margin: 0;
   color: #172554;
-  font-size: clamp(2rem, 6vw, 3rem);
+}
+
+.posts-table-wrapper {
+  width: min(100%, 900px);
+  overflow-x: auto;
+}
+
+.posts-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fff;
+  text-align: left;
+}
+
+.posts-table th,
+.posts-table td {
+  padding: 0.875rem 1rem;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.posts-table th {
+  color: #172554;
+  background: #f1f5f9;
 }
 
 .app p {
+  margin: 0;
   color: #475569;
 }
